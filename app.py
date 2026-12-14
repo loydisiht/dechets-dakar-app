@@ -147,7 +147,10 @@ if not disponibles:
 
 with st.sidebar:
     st.header("Réglages")
-    choix = st.selectbox("Modèle", list(disponibles.keys()))
+    cles = list(disponibles.keys())
+    defaut = next((i for i, nom in enumerate(cles) if disponibles[nom] == "yolov8s_dakar2.onnx"), 0)
+    choix = st.selectbox("Modèle", cles, index=defaut)
+
     seuil_conf = st.slider("Seuil de confiance", 0.05, 0.90, 0.25, 0.05,
                            help="Plus il est bas, plus le modèle propose de détections (et de fausses alertes).")
     seuil_iou = st.slider("Seuil de doublons (IoU)", 0.10, 0.90, 0.45, 0.05,
